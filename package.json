@@ -1,0 +1,53 @@
+{
+  "name": "korean-web-search",
+  "version": "1.0.0",
+  "description": "네이버·다음·구글을 한 번에 검색하고 사이트 안 검색까지 하는 Node.js 라이브러리 | Search Naver, Daum and Google at once, then search inside a site.",
+  "keywords": [
+    "korean",
+    "korea",
+    "web-search",
+    "naver",
+    "daum",
+    "google",
+    "site-search",
+    "serp",
+    "검색",
+    "네이버검색",
+    "사이트검색",
+    "apick"
+  ],
+  "license": "MIT",
+  "author": "APICK (https://apick.app)",
+  "homepage": "https://apick.app/dev_guide/web_search?utm_source=npm&utm_medium=lib&utm_campaign=korean-web-search",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lead788/korean-web-search.git"
+  },
+  "bugs": {
+    "url": "https://github.com/lead788/korean-web-search/issues"
+  },
+  "main": "./src/index.cjs",
+  "module": "./src/index.mjs",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "import": "./src/index.mjs",
+      "require": "./src/index.cjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "sideEffects": false
+}
