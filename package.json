@@ -1,6 +1,6 @@
 {
   "name": "korean-web-search",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "네이버·다음·구글을 한 번에 검색하고 사이트 안 검색까지 하는 Node.js 라이브러리 | Search Naver, Daum and Google at once, then search inside a site. | searchWeb(), searchSite(), deepResearch() | APICK REST API client",
   "keywords": [
     "korean",
