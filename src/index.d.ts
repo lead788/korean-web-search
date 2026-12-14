@@ -28,16 +28,13 @@ export interface SearchWebInput {
 	limit?: number;
 	/** 특정 사이트로 좁히는 도메인(예: gov.kr). */
 	site?: string;
+	/** true 면 상위 결과 페이지 본문 Markdown 을 함께 받습니다(읽은 페이지 1건당 10P 추가). */
+	with_content?: boolean;
+	/** 본문을 읽을 결과 수(1~10, 기본 5). */
+	scrape_limit?: number;
 }
 /** 여러 검색엔진 통합 검색 */
 export function searchWeb(input: SearchWebInput, options?: ApickOptions): Promise<ApickResponse>;
-
-export interface GetSearchJobInput {
-	/** 접수 응답의 job_id. */
-	job_id: string;
-}
-/** 검색 결과 조회 */
-export function getSearchJob(input: GetSearchJobInput, options?: ApickOptions): Promise<ApickPdfResult | ApickWaiting | ApickResponse>;
 
 export interface SearchSiteInput {
 	/** 사이트 첫 화면 주소. */
@@ -50,13 +47,23 @@ export interface SearchSiteInput {
 /** 사이트 안 검색 */
 export function searchSite(input: SearchSiteInput, options?: ApickOptions): Promise<ApickResponse>;
 
-export function waitForSearch(id: string, options?: PollOptions): Promise<ApickPdfResult | ApickResponse>;
+export interface DeepResearchInput {
+	/** 조사할 질문(1~1000자). */
+	query: string;
+	/** 근거로 읽을 페이지 수(1~10, 기본 5). */
+	max_urls?: number;
+	/** 후속 검색 단계(1~3, 기본 1). */
+	max_depth?: number;
+	/** 답변 형식 지시(예: 표로 비교해 줘). */
+	analysis_prompt?: string;
+}
+/** 출처를 단 딥 리서치 답변 */
+export function deepResearch(input: DeepResearchInput, options?: ApickOptions): Promise<ApickResponse>;
 
 export interface ApickClient {
 	searchWeb(input: SearchWebInput, options?: ApickOptions): Promise<ApickResponse>;
-	getSearchJob(input: GetSearchJobInput, options?: ApickOptions): Promise<ApickPdfResult | ApickWaiting | ApickResponse>;
 	searchSite(input: SearchSiteInput, options?: ApickOptions): Promise<ApickResponse>;
-	waitForSearch(id: string, options?: PollOptions): Promise<ApickPdfResult | ApickResponse>;
+	deepResearch(input: DeepResearchInput, options?: ApickOptions): Promise<ApickResponse>;
 }
 export function createClient(defaults?: ApickOptions): ApickClient;
 declare const main: typeof searchWeb;

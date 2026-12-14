@@ -30,18 +30,6 @@ test("searchWeb 은(는) 인증 헤더와 경로로 호출한다", async functio
 	} finally { s.server.close(); }
 });
 
-test("getSearchJob 은(는) 인증 헤더와 경로로 호출한다", async function () {
-	const s = await serve(function (req, res) { ok(res); });
-	try {
-		const result = await lib.getSearchJob({"job_id":"JOB1"}, { apiKey: "KEY", baseUrl: s.base });
-		assert.strictEqual(result.api.success, true);
-		assert.strictEqual(s.seen[0].method, "GET");
-		assert.strictEqual(s.seen[0].url, "/rest/web_jobs/status?job_id=JOB1");
-		assert.strictEqual(s.seen[0].auth, "Bearer KEY");
-		assert.deepStrictEqual(s.seen[0].body, null);
-	} finally { s.server.close(); }
-});
-
 test("searchSite 은(는) 인증 헤더와 경로로 호출한다", async function () {
 	const s = await serve(function (req, res) { ok(res); });
 	try {
@@ -51,6 +39,18 @@ test("searchSite 은(는) 인증 헤더와 경로로 호출한다", async functi
 		assert.strictEqual(s.seen[0].url, "/rest/web_site_search");
 		assert.strictEqual(s.seen[0].auth, "Bearer KEY");
 		assert.deepStrictEqual(s.seen[0].body, {"url":"sample-url","search":"sample-search"});
+	} finally { s.server.close(); }
+});
+
+test("deepResearch 은(는) 인증 헤더와 경로로 호출한다", async function () {
+	const s = await serve(function (req, res) { ok(res); });
+	try {
+		const result = await lib.deepResearch({"query":"sample-query"}, { apiKey: "KEY", baseUrl: s.base });
+		assert.strictEqual(result.api.success, true);
+		assert.strictEqual(s.seen[0].method, "POST");
+		assert.strictEqual(s.seen[0].url, "/rest/web_research");
+		assert.strictEqual(s.seen[0].auth, "Bearer KEY");
+		assert.deepStrictEqual(s.seen[0].body, {"query":"sample-query"});
 	} finally { s.server.close(); }
 });
 
@@ -74,13 +74,4 @@ test("인증키가 없으면 호출 전에 실패한다", async function () {
 	try {
 		await assert.rejects(lib.searchWeb({"query":"sample-query"}, { baseUrl: "http://127.0.0.1:1" }), function (e) { return e.code === "API_KEY_MISSING"; });
 	} finally { if (saved) process.env.APICK_API_KEY = saved; }
-});
-
-test("waitForSearch 는 처리 중이면 반복해서 조회한다", async function () {
-	const s = await serve(function (req, res, n) { if (n < 2) { res.statusCode = 200; res.setHeader("content-type", "application/json"); res.end(JSON.stringify({ data: { status: "AUTH_WAITING", resultAvailable: false, success: 0 } })); } else { ok(res); } });
-	try {
-		const result = await lib.waitForSearch("ID1", { apiKey: "KEY", baseUrl: s.base, intervalMs: 5 });
-		assert.strictEqual(result.api.success, true);
-		assert.strictEqual(s.seen.length, 2);
-	} finally { s.server.close(); }
 });
