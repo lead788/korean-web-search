@@ -125,7 +125,8 @@ async function request(def, input, options) {
 	const data = json && (json.data || json.result);
 	const status = statusOf(data);
 	const okStatus = WAITING_STATUS.indexOf(status) >= 0 || DONE_STATUS.indexOf(status) >= 0;
-	const failed = !res.ok || (data && (data.error || (data.success === 0 && !okStatus))) || FAILED_STATUS.indexOf(status) >= 0 || (json && json.api && json.api.success === false);
+	const apiOk = !!(json && json.api && json.api.success === true);
+	const failed = !res.ok || (data && (data.error || (data.success === 0 && !okStatus && !apiOk))) || FAILED_STATUS.indexOf(status) >= 0 || (json && json.api && json.api.success === false);
 	if (failed && res.status !== 202) {
 		const message = (data && (data.error || data.msg || data.message || data.errorCode)) || (json && json.error) || ('요청이 실패했습니다. (HTTP ' + res.status + ')');
 		throw new ApickError(String(message), { status: res.status, code: (data && (data.error_code || data.errorCode)) || (json && json.error_code) || null, response: json });
